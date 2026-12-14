@@ -1,35 +1,41 @@
-const nav = document.querySelector("nav");
-//Ejecutamos la función anónima cuando la ventana detecte un scroll positivo. Asignando al objeto nav una nueva clase.
-window.addEventListener("scroll", function () {
-  nav.classList.toggle("activeNavScroll", window.scrollY > 0);
-});
-const menu_btn = document.querySelector(".menu-btn");
-const menu = document.querySelector(".menu");
-menu_btn.addEventListener("click", () => {
-  menu.classList.toggle("activeMenu");
-});
+/* Stanf de Puerto Viejo · JS común (sin dependencias) */
+(function () {
+  document.documentElement.classList.remove('no-js');
 
-/*Carrusel de imágenes principal*/
-let slideNum = 1;
-Carousel(slideNum);
-function Carousel(n) {
-  let slides = document.getElementsByClassName("image-container");
-  if (n > slides.length) {
-    slideNum = 1;
+  // Sombra de la cabecera al hacer scroll
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
-  if (n < 1) {
-    slideNum = slides.length;
-  }
-  for (let i = 0; i < slides.length; i++) {
-    slides[i].style.display = "none";
-  }
-  slides[slideNum - 1].style.display = "block";
-}
 
-function newSlide(n) {
-  Carousel((slideNum += n));
-}
+  // Menú móvil
+  var toggle = document.querySelector('.menu-toggle');
+  var menu = document.getElementById('menu');
+  if (toggle && menu) {
+    toggle.addEventListener('click', function () {
+      var open = menu.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+        menu.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus();
+      }
+    });
+  }
 
-setInterval(function () {
-  newSlide(1);
-}, 8000);
+  // Año actual en el pie
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  // Animación de aparición
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -5% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('is-visible'); });
+  }
+})();
