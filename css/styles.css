@@ -1,9 +1,15 @@
 /* ==========================================================
    Stanf de Puerto Viejo · hoja de estilos única
    ========================================================== */
+/* Poppins (subconjunto latino, alojada localmente · licencia SIL OFL en fonts/OFL.txt) */
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url(../fonts/poppins-500.woff2) format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url(../fonts/poppins-600.woff2) format("woff2"); }
+@font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url(../fonts/poppins-700.woff2) format("woff2"); }
+
 :root {
   --sun: #f5a524;          /* naranja atardecer del logo */
   --sun-dark: #d9860a;
+  --sun-text: #9a5800;     /* naranja legible sobre fondo claro */
   --sea: #0e7c86;          /* turquesa caribe */
   --sea-dark: #0a5a62;
   --ink: #12232e;          /* texto principal */
@@ -52,7 +58,7 @@ p + p { margin-top: 1em; }
 .section--white { background: var(--white); }
 .eyebrow {
   display: inline-block; font-family: var(--font-head); font-weight: 600;
-  font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sun-dark);
+  font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--sun-text);
   margin-bottom: .6rem;
 }
 .section-head { max-width: 680px; margin-bottom: 2.5rem; }
@@ -197,27 +203,38 @@ p + p { margin-top: 1em; }
 .card[hidden] { display: none; }
 
 /* ---------- Diálogo (detalles del local) ---------- */
+body:has(dialog[open]) { overflow: hidden; }
 dialog.modal {
-  border: 0; padding: 0; border-radius: var(--radius); width: min(92vw, 760px); max-height: 90vh;
-  box-shadow: var(--shadow-lg); color: var(--ink);
+  margin: auto; border: 0; padding: 0; border-radius: var(--radius); width: min(94vw, 980px); max-height: min(90vh, 640px);
+  overflow: hidden; box-shadow: var(--shadow-lg); color: var(--ink); background: #fff;
 }
-dialog.modal::backdrop { background: rgba(10,25,35,.65); backdrop-filter: blur(3px); }
+dialog.modal::backdrop { background: rgba(10,25,35,.7); }
 dialog.modal[open] { animation: pop .25s ease-out; }
 @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } }
-.modal__img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; cursor: zoom-in; }
-.modal__body { padding: 1.6rem 1.8rem 1.8rem; }
+.modal__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); max-height: inherit; }
+.modal__media { position: relative; min-height: 0; background: #e7e2d9; }
+.modal__img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+.modal__body { padding: 2rem 2rem 2rem; overflow-y: auto; }
+.modal__body h2 { margin-bottom: .2rem; }
 .modal__close {
-  position: absolute; top: .8rem; right: .8rem; width: 42px; height: 42px; border-radius: 50%;
-  border: 0; background: rgba(255,255,255,.95); cursor: pointer; display: grid; place-items: center; box-shadow: var(--shadow);
+  position: absolute; top: .8rem; right: .8rem; z-index: 2; width: 42px; height: 42px; border-radius: 50%;
+  border: 0; background: rgba(255,255,255,.95); color: var(--ink); cursor: pointer; display: grid; place-items: center; box-shadow: var(--shadow);
 }
 .modal__close svg { width: 20px; height: 20px; }
-.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; margin: 1.2rem 0 1.6rem; padding: 0; list-style: none; }
-.specs li { background: var(--sand); border-radius: 12px; padding: .8rem 1rem; }
-.specs span { display: block; font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .7rem; margin: 1.2rem 0 1.6rem; padding: 0; list-style: none; }
+.specs li { background: var(--sand); border-radius: 12px; padding: .75rem 1rem; }
+.specs span { display: block; font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 .specs strong { font-family: var(--font-head); font-size: 1.1rem; }
 .modal__actions { display: flex; flex-wrap: wrap; gap: .7rem; }
-dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: 95vw; max-height: 95vh; }
-dialog.lightbox::backdrop { background: rgba(0,0,0,.88); }
+@media (max-width: 760px) {
+  dialog.modal { max-height: 92vh; overflow-y: auto; }
+  .modal__grid { grid-template-columns: 1fr; max-height: none; }
+  .modal__media { aspect-ratio: 16 / 10; }
+  .modal__body { padding: 1.4rem 1.3rem 1.6rem; overflow: visible; }
+  .modal__actions .btn { flex: 1 1 100%; }
+}
+dialog.lightbox { margin: auto; border: 0; padding: 0; background: transparent; max-width: 95vw; max-height: 95vh; overflow: visible; }
+dialog.lightbox::backdrop { background: rgba(0,0,0,.9); }
 dialog.lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 8px; }
 
 /* ---------- Galería con scroll-snap ---------- */
@@ -275,11 +292,11 @@ dialog.lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 8px; }
 /* Botón flotante de WhatsApp */
 .whatsapp {
   position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 90; width: 60px; height: 60px; border-radius: 50%;
-  display: block; filter: drop-shadow(0 8px 18px rgba(37,211,102,.45));
+  background: #25d366; color: #fff; display: grid; place-items: center; box-shadow: 0 10px 25px rgba(37,211,102,.45);
   transition: transform .2s;
 }
 .whatsapp:hover { transform: scale(1.08); color: #fff; }
-.whatsapp img { width: 60px; height: 60px; }
+.whatsapp svg { width: 34px; height: 34px; }
 
 /* Aparición suave al hacer scroll */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
