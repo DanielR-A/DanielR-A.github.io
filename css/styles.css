@@ -303,3 +303,11 @@ dialog.lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 8px; }
 .reveal.is-visible { opacity: 1; transform: none; }
 .no-js .reveal { opacity: 1; transform: none; }
 .section:not(.section--white) .specs li { background: #fff; box-shadow: 0 2px 8px rgba(18,35,46,.05); }
+
+/* Aviso rojo "Consultar disponibilidad" */
+.card__badge--alert { left: auto; right: .9rem; background: #d62f2f; color: #fff; box-shadow: 0 4px 12px rgba(214,47,47,.35); }
+.pill-alert {
+  display: inline-block; vertical-align: top; margin: 0 0 .6rem .4rem; padding: .2rem .7rem; border-radius: 999px;
+  background: #d62f2f; color: #fff; font: 600 .78rem var(--font-head); letter-spacing: .02em;
+}
+@media (max-width: 380px) { .card__badge { font-size: .72rem; } }
